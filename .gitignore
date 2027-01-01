@@ -1,0 +1,29 @@
+# LISTE BLANCHE : tout est exclu, sauf les fichiers de code listes ci-dessous.
+# Ne JAMAIS ajouter : donnees/ (dossiers patients), whatsapp-auto/session/ (cles WhatsApp),
+# whatsapp-auto/envois.json et planning.json (numeros et messages des patients).
+/*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/index.html
+!/medicaments-dz.js
+!/medicaments-dz.LICENSE.txt
+!/serveur.ps1
+!/Demarrer-Cabinet.bat
+!/Demarrer-EnLigne.bat
+!/Demarrer-WhatsApp.bat
+!/LISEZ-MOI.txt
+!/LISEZ-MOI-ORACLE.txt
+!/LISEZ-MOI-CLOUDFLARE.txt
+
+!/cloud/
+/cloud/*
+!/cloud/install.sh
+!/cloud/serveur-cloud.mjs
+
+!/whatsapp-auto/
+/whatsapp-auto/*
+!/whatsapp-auto/.gitignore
+!/whatsapp-auto/service.mjs
+!/whatsapp-auto/package.json
+!/whatsapp-auto/package-lock.json

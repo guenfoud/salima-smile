@@ -1,0 +1,124 @@
+CABINET DENTAIRE SALIMA SMILE - Dr Ktir Houssemeddine
+=====================================================
+
+1) UN SEUL PC (le plus simple)
+   Double-cliquez sur index.html (de preference avec Google Chrome ou Edge).
+   Les donnees sont enregistrees dans ce navigateur, sur ce PC.
+   -> Faites une sauvegarde chaque semaine : Parametres > Telecharger une sauvegarde.
+
+2) DEUX PC (accueil + cabinet du docteur) - RECOMMANDE
+   a. Copiez ce dossier "SalimaSmile" sur le PC de l'accueil (le "serveur").
+   b. Sur ce PC, double-cliquez "Demarrer-Cabinet.bat".
+      Une fenetre noire s'ouvre et affiche les adresses. NE LA FERMEZ PAS.
+      Si Windows demande l'autorisation du pare-feu : cochez "Reseaux prives" > Autoriser.
+   c. Sur le PC du docteur, ouvrez Chrome et tapez l'adresse affichee,
+      par exemple  http://192.168.1.20:8080   (ajoutez-la en favori).
+   Les deux postes voient les memes donnees en direct (mise a jour toutes les 4 secondes).
+   Les donnees sont dans le dossier "donnees", avec une copie automatique par jour
+   dans "donnees\sauvegardes". Copiez ce dossier sur une cle USB chaque semaine.
+   Astuce : mettez un raccourci de "Demarrer-Cabinet.bat" dans le dossier Demarrage
+   de Windows (Win+R, tapez shell:startup) pour qu'il se lance tout seul.
+
+COMPTES
+   Au premier lancement, creez le mot de passe du Docteur et celui de la Receptionniste.
+   Notez le CODE DE SECOURS affiche : il sert si le Docteur oublie son mot de passe.
+   Le Docteur regle ce que la receptionniste peut faire dans Parametres > Comptes & droits.
+   Remarque : ces mots de passe controlent l'acces a l'application ; ils ne chiffrent pas
+   les fichiers. Protegez aussi la session Windows des PC par un mot de passe.
+
+FACTURES POUR REMBOURSEMENT CNAS / CASNOS
+   1. Une fois : Parametres > Cabinet : N° d'Ordre, N° d'agrement, NIF, NIS.
+      Parametres > Actes & tarifs : colonne "Cotation NGAP" (ex : D 10) selon votre nomenclature.
+   2. Fiche patient > Modifier : organisme (CNAS / CASNOS...), N° d'immatriculation (NSS),
+      assure lui-meme ou ayant droit (conjoint, enfant...) avec le nom de l'assure.
+   3. Fiche patient > "Facture CNAS / CASNOS" : cochez les soins realises (ceux deja factures
+      sont decoches et signales), verifiez les cotations, "Enregistrer et imprimer" (A4).
+      Numero automatique F2026-0001... ; montant en lettres ; "acquittee" si le patient a paye.
+   4. Le patient depose la facture avec la FEUILLE DE SOINS de la caisse (imprime CNAS/CASNOS)
+      remplie, datee, cachetee et signee par le praticien.
+   Une facture annulee reste dans la liste (le numero n'est jamais reutilise).
+   Liste des factures : fiche patient, et Caisse (par periode).
+
+MEDICAMENTS (menu Medicaments)
+   - "Mes medicaments" : votre liste (nom imprime, DCI, posologie, duree, remarque).
+     Boutons Modifier / Supprimer, et "+ Nouveau medicament" en haut a droite.
+   - "Base Algerie" : les 5 373 medicaments de la nomenclature nationale (MIPH, juin 2026) :
+     recherche par nom de marque, molecule, dosage ou laboratoire ; clic sur une molecule
+     = tous ses equivalents (generiques). "+ Ma liste" l'ajoute a votre liste.
+   - Dans l'ordonnance, tapez 2 lettres : votre liste est proposee d'abord, puis la base.
+     L'alerte allergie / grossesse reconnait aussi les noms de marque (ex : CLAMOXYL).
+   - Fichier : medicaments-dz.js (source : github.com/me-yasserzaouag/national-nomenclature-
+     of-pharmaceutical-products, licence MIT). Gardez-le a cote de index.html.
+
+EXEMPLES POUR DECOUVRIR L'APPLICATION
+   Tableau de bord > bandeau "Charger les exemples" (ou Parametres > Sauvegarde > "Charger des exemples") : 8 patients fictifs avec rendez-vous
+   (aujourd'hui, demain, la semaine prochaine), seances, schema dentaire, plans de traitement,
+   paiements en tranches, ordonnances et depenses.
+   Ils sont marques "Exemple", ne recoivent JAMAIS de message WhatsApp, et le bouton
+   "Retirer les exemples" les supprime tous sans toucher a vos vrais patients.
+
+SEANCE AU FAUTEUIL (quand le patient entre chez le Docteur)
+   1. Tableau de bord : cliquez "Faire entrer" a cote du patient (salle d'attente).
+      La seance s'ouvre directement chez le Docteur. La receptionniste peut aussi
+      cliquer "Faire entrer" : le patient apparait "Au fauteuil" sur le poste du Docteur
+      (encadre en bas a gauche du menu).
+   2. Schema dentaire : cliquez une ou plusieurs dents, puis
+      - un ETAT (Carie, Obturee, Trait. canalaire, Couronne, Implant, Absente...),
+      - ou un ACTE (Consultation, Composite, Extraction...) : prix rempli tout seul.
+      Un acte peut etre "Realise" aujourd'hui ou mis "Au plan" de traitement.
+   3. Observation : motif, examen, diagnostic (boutons), anesthesie, radio, consignes.
+   4. Prochain RDV : boutons "Dans 1 semaine / 2 semaines / 1 mois".
+   5. "Valider la seance" : les soins sont enregistres, l'etat des dents se met a jour
+      (ex. extraction -> absente, canalaire -> TR), le RDV passe a "Termine".
+      Ensuite : Encaisser (montant deja rempli), Ordonnance, Compte rendu, Patient suivant.
+   La saisie est gardee automatiquement : si vous quittez l'ecran, "Reprendre la seance".
+   La receptionniste voit "A encaisser (sortie du fauteuil)" sur son tableau de bord.
+   Dossier patient : bouton "Dossier clinique" = dossier complet imprime en A4.
+
+IMPRESSION
+   Ordonnances, recus et certificats : format A5 (148 x 210 mm). Rapport de caisse : A4.
+   Compte rendu de seance : A5. Dossier clinique du patient : A4.
+   Parametres > Cabinet > "Impression des ordonnances" :
+     - "Papier A5" : mettez des feuilles A5 dans le bac de l'imprimante.
+     - "Feuille A4 a couper en deux" : 2 exemplaires A5 cote a cote sur une
+       feuille A4 (pratique si l'imprimante n'a que du A4, ou pour garder un double).
+   Dans la fenetre d'impression de Chrome : Marges = "Par defaut", Echelle = 100 %.
+   Si le format propose n'est pas A5, choisissez "A5" dans "Taille du papier"
+   (ou dans "Plus de parametres").
+
+WHATSAPP
+   Menu "WhatsApp" : rappels des RDV du lendemain, confirmations de paiement
+   (tranche ou solde), suivi des seances (seances faites + soins restants + reste a payer).
+   Les messages sont prets en francais ou en arabe et modifiables avant l'envoi.
+   L'application ouvre WhatsApp avec le message pret : il suffit d'appuyer sur "Envoyer".
+   ENVOI AUTOMATIQUE (les messages partent tout seuls apres le scan du QR code)
+     Prerequis : Node.js (version LTS, gratuit) installe sur le PC serveur : https://nodejs.org
+     1. Sur le PC de l'accueil, double-cliquez "Demarrer-WhatsApp.bat"
+        (la 1re fois il installe le module, connexion Internet necessaire).
+        Une 2e fenetre noire s'ouvre : NE LA FERMEZ PAS.
+     2. Dans l'application : menu WhatsApp > onglet Connexion : le QR code s'affiche.
+     3. Telephone du cabinet : WhatsApp > Appareils connectes > Connecter un appareil,
+        scannez le QR code. La page passe au vert : c'est relie (une seule fois).
+     4. Choisissez ce qui part automatiquement :
+        - RAPPEL LA VEILLE de chaque rendez-vous, a l'heure choisie (10:00 par defaut).
+          Un RDV pris pour le lendemain apres cette heure : rappel envoye tout de suite.
+        - confirmation de paiement (des l'encaissement),
+        - suivi des seances (en fin de journee).
+     Les rappels et le suivi partent MEME SI L'APPLICATION EST FERMEE : il suffit que le PC
+     et la fenetre "WhatsApp automatique" restent allumes (envois entre 8 h et 21 h).
+     Si le PC etait eteint a l'heure prevue, le rappel part des qu'il est rallume
+     (jusqu'a 1 h avant le rendez-vous). Un RDV annule ou deplace est mis a jour tout seul.
+     Un message n'est jamais envoye deux fois. Pause de 6 a 14 s entre deux messages,
+     150 messages maximum par jour.
+     ATTENTION : connexion NON OFFICIELLE a WhatsApp. WhatsApp peut bloquer un numero
+     qui envoie de facon automatique. Envoyez uniquement a vos patients.
+     Pour deconnecter : bouton "Deconnecter WhatsApp", ou depuis le telephone
+     (Appareils connectes). Le dossier "whatsapp-auto\session" contient la liaison :
+     ne le copiez pas et ne le partagez pas.
+     Astuce : raccourci de "Demarrer-WhatsApp.bat" dans shell:startup pour un lancement auto.
+   METHODE MANUELLE (sans le service) - CONNEXION PAR QR CODE (une seule fois par PC) : menu WhatsApp > onglet Connexion.
+     1. Cliquez "Afficher le QR code WhatsApp" (une fenetre WhatsApp Web s'ouvre).
+     2. Telephone du cabinet : WhatsApp > Appareils connectes > Connecter un appareil.
+     3. Scannez le QR code, puis cliquez "C'est fait, ce PC est relie".
+     4. Envoyez un message test.
+   Si la fenetre ne s'ouvre pas : autorisez les fenetres pop-up pour la page de l'application.

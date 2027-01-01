@@ -1,0 +1,3 @@
+# Fichiers conserves tels quels (les .bat ont besoin de CRLF), sauf install.sh qui doit etre en LF pour Linux.
+* -text
+*.sh text eol=lf

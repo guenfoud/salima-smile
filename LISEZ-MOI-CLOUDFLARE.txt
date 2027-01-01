@@ -1,0 +1,77 @@
+SALIMA SMILE SUR dz-com.com - Publication par Cloudflare (sans Oracle)
+======================================================================
+
+Principe : le PC du cabinet reste le serveur. Un "tunnel Cloudflare" le relie a
+https://dz-com.com. Aucun port a ouvrir sur la box, HTTPS automatique.
+ - Les donnees restent au cabinet, en Algerie (dossier donnees). Cloudflare transporte
+   le trafic chiffre mais ne garde pas la base.
+ - Condition : le PC du cabinet doit rester allume et connecte a Internet.
+ - cloudflared (le programme du tunnel) est DEJA installe sur ce PC.
+
+
+ETAPE 1 - Couper l'ancienne application (Cloudflare > DNS)
+----------------------------------------------------------
+1. dash.cloudflare.com > dz-com.com > DNS > Enregistrements.
+2. Faites une capture d'ecran de la liste (pour pouvoir revenir en arriere).
+3. Supprimez SEULEMENT les enregistrements du site : type A, AAAA ou CNAME
+   avec le nom "dz-com.com" (ou "@") et "www", qui pointent vers l'IP Oracle.
+   NE TOUCHEZ PAS aux enregistrements MX, TXT (emails, verification) ni aux autres
+   sous-domaines dont vous avez besoin.
+=> dz-com.com n'affiche plus l'ancienne application. Attention : elle tourne encore
+   sur la machine Oracle (voir ETAPE 6 pour la supprimer vraiment).
+
+ETAPE 2 - Creer le tunnel (Cloudflare > Zero Trust)
+---------------------------------------------------
+1. one.dash.cloudflare.com > Reseaux (Networks) > Tunnels > Creer un tunnel.
+2. Type : Cloudflared. Nom : salima-cabinet.
+3. Environnement : Windows. Cloudflare affiche une commande qui commence par
+   cloudflared.exe service install eyJ...
+   Ce long texte est la CLE du tunnel : ne la donnez a personne.
+4. Sur le PC du cabinet : clic droit sur Demarrer > "Terminal (administrateur)",
+   collez la commande, Entree. Dans Cloudflare, le tunnel passe a "Healthy" (vert).
+5. Onglet "Nom d'hote public" (Public hostname / Published application routes) > Ajouter :
+      Sous-domaine : (vide)      Domaine : dz-com.com
+      Service : HTTP             URL : localhost:8080
+   Enregistrez. Refaites avec le sous-domaine "www" si vous voulez www.dz-com.com.
+   (Si Cloudflare dit qu'un enregistrement existe deja : c'est celui de l'ETAPE 1.)
+
+ETAPE 3 - Basculer le serveur du cabinet
+----------------------------------------
+1. Fermez la fenetre "Cabinet Salima Smile - Serveur" (ancien Demarrer-Cabinet.bat).
+2. Double-cliquez sur  Demarrer-EnLigne.bat
+   Si Windows demande d'autoriser Node.js : cochez "Reseaux prives" > Autoriser.
+3. Demarrage automatique : touche Windows + R > tapez  shell:startup  > Entree.
+   Supprimez le raccourci de Demarrer-Cabinet.bat et mettez celui de Demarrer-EnLigne.bat.
+4. Relancez Demarrer-WhatsApp.bat (la nouvelle version envoie les rappels de la veille).
+5. Ouvrez https://dz-com.com : la page de connexion s'affiche (cadenas HTTPS).
+   Au cabinet, les autres PC peuvent garder l'adresse http://IP-DU-PC:8080.
+6. IMPORTANT : maintenant que l'application est sur Internet, mettez des mots de passe
+   longs (10 caracteres ou plus) : Parametres > Comptes & droits.
+
+Ce qui change : la connexion est verifiee par le serveur (8 mauvais essais = blocage
+15 min, session de 12 h), et les donnees ne sont plus gardees dans les navigateurs.
+
+ETAPE 4 - Double protection (FORTEMENT conseille : dossiers medicaux)
+-------------------------------------------------------------------
+Cloudflare Access (gratuit jusqu'a 50 personnes) : seules les adresses e-mail autorisees
+voient meme la page de connexion.
+1. one.dash.cloudflare.com > Access > Applications > Ajouter > Self-hosted.
+2. Domaine : dz-com.com. Strategie (policy) : Allow > Emails : l'e-mail du Docteur et
+   celui de la receptionniste. Methode de connexion : One-time PIN (code par e-mail).
+3. Ensuite : https://dz-com.com demande l'e-mail, envoie un code, puis la page Salima Smile.
+
+ETAPE 5 - Retour en arriere (si besoin)
+---------------------------------------
+Fermez Demarrer-EnLigne.bat et relancez Demarrer-Cabinet.bat : tout redevient comme avant
+(memes donnees). Dans Cloudflare, supprimez la route du tunnel.
+
+ETAPE 6 - Supprimer VRAIMENT l'ancienne application Oracle
+---------------------------------------------------------
+Sans acces Oracle, on ne peut que la debrancher du domaine (ETAPE 1). Pour l'effacer :
+1. cloud.oracle.com > "Cloud account name" : c'est le nom du compte (tenancy), ecrit
+   dans l'e-mail de bienvenue d'Oracle ("Get Started Now with Oracle Cloud").
+2. Puis "Mot de passe oublie" avec l'e-mail du compte.
+3. Code a 2 facteurs perdu (telephone change) : contactez le support Oracle
+   (oracle.com > Contact > Cloud account / sign-in problem).
+4. Une fois connecte : Calcul (Compute) > Instances > l'ancienne machine > Terminer
+   (cochez "supprimer le volume de demarrage"). Verifiez aussi Facturation.

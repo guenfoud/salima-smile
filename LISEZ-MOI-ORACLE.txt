@@ -1,0 +1,98 @@
+SALIMA SMILE EN LIGNE - Installation sur Oracle Cloud (region Europe)
+=====================================================================
+
+Ce qui change en ligne :
+ - L'application s'ouvre depuis n'importe ou : https://VOTRE-ADRESSE
+ - Le mot de passe est verifie PAR LE SERVEUR : sans connexion, aucune donnee ne sort.
+ - 8 mauvais essais = blocage 15 minutes. Session fermee apres 12 heures.
+ - Rien n'est garde dans le navigateur (pratique sur un PC partage).
+ - HTTPS (cadenas) automatique et gratuit.
+ - WhatsApp automatique sur le serveur : fonctionne 24h/24, PC du cabinet eteint.
+ - Sauvegarde automatique chaque jour sur le serveur (60 derniers jours).
+
+A SAVOIR AVANT : les donnees de sante seront hebergees chez Oracle, en Europe.
+En Algerie, la loi 18-07 encadre le transfert de donnees personnelles a l'etranger
+(autorisation de l'ANPDP). Renseignez-vous avant d'y mettre les vrais dossiers.
+
+
+ETAPE 1 - Creer la machine (console Oracle, une seule fois)
+------------------------------------------------------------
+1. cloud.oracle.com > Menu > Calcul (Compute) > Instances > Creer une instance.
+2. Image : Canonical Ubuntu 24.04 (ou 22.04).
+3. Forme : VM.Standard.A1.Flex (1 OCPU, 6 Go) "Toujours gratuit"
+   (ou VM.Standard.E2.1.Micro si A1 indisponible).
+4. Cles SSH : "Generer une paire de cles" > TELECHARGER LA CLE PRIVEE (.key).
+   Rangez-la dans un dossier, ex : C:\Oracle\cle.key  (ne la donnez a personne).
+5. Creer. Notez l'ADRESSE IP PUBLIQUE de l'instance (ex : 141.147.12.34).
+
+ETAPE 2 - Ouvrir les ports web (console Oracle, une seule fois)
+---------------------------------------------------------------
+Instance > Sous-reseau > Liste de securite par defaut > Ajouter des regles entrantes :
+   Source 0.0.0.0/0  -  TCP  -  Port de destination 80
+   Source 0.0.0.0/0  -  TCP  -  Port de destination 443
+(Ne PAS ouvrir 3000 ni 8081.)
+
+ETAPE 3 - Envoyer et installer (sur ce PC, dans PowerShell)
+-----------------------------------------------------------
+Remplacez 141.147.12.34 par votre IP, et le chemin de la cle si besoin.
+
+   cd "dossier ou se trouve salima-oracle.tar.gz"
+   scp -i C:\Oracle\cle.key salima-oracle.tar.gz ubuntu@141.147.12.34:
+   ssh -i C:\Oracle\cle.key ubuntu@141.147.12.34
+   (sur le serveur :)
+   tar xzf salima-oracle.tar.gz
+   sudo bash salima/cloud/install.sh
+
+L'installation dure 3 a 5 minutes et affiche a la fin :
+   Salima Smile est en ligne :  https://141-147-12-34.sslip.io
+Avec votre propre domaine (deja dirige vers l'IP) : sudo bash salima/cloud/install.sh mondomaine.com
+
+Si "Permission denied" pour la cle sous Windows :
+   icacls C:\Oracle\cle.key /inheritance:r /grant:r "$($env:USERNAME):R"
+
+ETAPE 4 - Premiere connexion
+----------------------------
+A) Demarrer VIDE : ouvrez l'adresse. L'application demande le "code d'installation"
+   (affiche a la fin de l'installation, ou : sudo cat /opt/salima/donnees/CODE-INSTALLATION.txt).
+   Creez les deux mots de passe (8 caracteres minimum). Notez le code de secours.
+
+B) REPRENDRE les donnees du cabinet (patients, RDV, caisse, memes mots de passe) :
+   Faites-le AVANT l'etape 3, en copiant le fichier du cabinet dans le dossier cloud :
+     - fermez le serveur du cabinet (fenetre Demarrer-Cabinet),
+     - copiez  donnees\cabinet.json  dans l'archive : salima\cloud\cabinet.json
+   Ou apres coup (sur ce PC) :
+     scp -i C:\Oracle\cle.key donnees\cabinet.json ubuntu@141.147.12.34:
+     ssh -i C:\Oracle\cle.key ubuntu@141.147.12.34 "sudo systemctl stop salima && sudo install -o salima -g salima -m 600 cabinet.json /opt/salima/donnees/cabinet.json && sudo rm -f /opt/salima/donnees/CODE-INSTALLATION.txt cabinet.json && sudo systemctl start salima"
+   Conseil : en ligne, choisissez des mots de passe plus longs
+   (Parametres > Comptes & droits).
+
+ETAPE 5 - WhatsApp automatique
+------------------------------
+1. IMPORTANT : arretez le service WhatsApp du PC du cabinet (fermez la fenetre
+   Demarrer-WhatsApp et retirez-le du demarrage de Windows), sinon les rappels
+   partiraient en double.
+2. Application en ligne > WhatsApp > Connexion : scannez le QR code avec le telephone
+   du cabinet (WhatsApp > Appareils connectes > Connecter un appareil).
+
+TRAVAILLER AU QUOTIDIEN
+-----------------------
+ - Sur chaque PC / tablette / telephone : ouvrez https://VOTRE-ADRESSE (ajoutez-la aux favoris).
+ - Le PC du cabinet n'a plus besoin de rester allume.
+ - Deconnexion : bouton en bas a gauche (a faire sur un PC partage).
+
+SAUVEGARDE SUR CE PC (conseille chaque semaine)
+-----------------------------------------------
+   ssh -i C:\Oracle\cle.key ubuntu@141.147.12.34 "sudo tar czf - -C /opt/salima donnees" > sauvegarde-salima.tgz
+(Le bouton "Sauvegarder" des Parametres fonctionne aussi.)
+
+MISE A JOUR DE L'APPLICATION
+----------------------------
+Envoyez la nouvelle archive comme a l'etape 3 puis :  sudo bash salima/cloud/install.sh
+(Les donnees, mots de passe et la connexion WhatsApp sont conserves.)
+
+EN CAS DE PROBLEME (sur le serveur)
+-----------------------------------
+   sudo systemctl status salima salima-wa caddy
+   sudo journalctl -u salima -n 50        (journal de l'application, connexions)
+   sudo journalctl -u salima-wa -n 50     (journal WhatsApp)
+Mot de passe du Docteur oublie : bouton "Mot de passe oublie" + code de secours.
